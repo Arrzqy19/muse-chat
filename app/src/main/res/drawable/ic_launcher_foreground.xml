@@ -3,7 +3,7 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Huruf "M" putih (Muse Multi Agent) di tengah zona aman ikon adaptif. -->
+    <!-- Huruf "M" putih (Muse Chat) di tengah zona aman ikon adaptif. -->
     <path
         android:fillColor="#00000000"
         android:strokeColor="#FFFFFF"

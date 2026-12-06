@@ -166,13 +166,11 @@ fun ChatScreen(
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     val listState = rememberLazyListState()
 
-    // Buka thread ini: amati pesannya, tandai sudah dibaca.
-    LaunchedEffect(threadId) {
-        viewModel.observeThreadMessages(threadId)
-        viewModel.markThreadOpen(threadId)
-        if (!isGroup && directAccount != null) {
-            viewModel.openDirectChat(directAccount)
-        }
+    // Buka thread ini: amati pesannya, tandai sudah dibaca. Key memakai
+    // thread juga supaya panggilan jalan lagi begitu thread selesai dimuat.
+    LaunchedEffect(threadId, thread) {
+        val t = thread ?: return@LaunchedEffect
+        viewModel.openThread(t)
     }
 
     // Pasang WebView ops ke ViewModel begitu WebView siap.

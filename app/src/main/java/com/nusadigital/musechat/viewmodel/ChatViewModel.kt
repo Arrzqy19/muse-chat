@@ -172,6 +172,16 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     // tetap ada setelah aplikasi dibuka lagi.
     // ------------------------------------------------------------------
 
+    /** Buka thread yang sudah ada (dari daftar chat): amati pesannya, tandai dibaca. */
+    fun openThread(thread: ChatThread) {
+        _threadId.value = thread.id
+        observeThreadMessages(thread.id)
+        markThreadOpen(thread.id)
+        if (thread.kind == "DIRECT") {
+            thread.accountIdsCsv.toLongOrNull()?.let { _selectedDirectAccountId.value = it }
+        }
+    }
+
     /** Buka thread chat langsung dengan akun ini. */
     fun openDirectChat(account: Account) {
         _selectedDirectAccountId.value = account.id
